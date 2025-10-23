@@ -957,13 +957,11 @@ describe("intersect function comprehensive tests", () => {
       const endTime = performance.now();
       const executionTime = endTime - startTime;
 
-      console.log(`Intersect function execution time: ${executionTime.toFixed(2)}ms`);
-      console.log(
-        `Processed ${
+      logger.log(`Intersect function execution time: ${executionTime.toFixed(2)}ms`);
+      logger.log(`Processed ${
           commonAvailability.length + userRanges1.length + userRanges2.length + userRanges3.length
-        } total date ranges`
-      );
-      console.log(`Found ${result.length} intersections`);
+        } total date ranges`);
+      logger.log(`Found ${result.length} intersections`);
 
       expect(executionTime).toBeLessThan(100);
       expect(result.length).toBeGreaterThanOrEqual(0);
